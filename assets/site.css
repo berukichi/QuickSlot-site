@@ -1,0 +1,130 @@
+/* TrayAudioMixer site: one reading column, app-like dark panel figures. */
+:root {
+  --bg: #f4f6fa;
+  --fg: #1b2130;
+  --muted: #5a6478;
+  --line: #d9dfea;
+  --panel: #ffffff;
+  --accent: #1f6fd1;
+  --code-bg: #eaeef5;
+  --body: "IBM Plex Sans", "Noto Sans JP", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12151d;
+    --fg: #e6e9f0;
+    --muted: #9aa3b5;
+    --line: #2a3040;
+    --panel: #1a1e28;
+    --accent: #6aa8ff;
+    --code-bg: #222837;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.8;
+}
+img, svg { max-width: 100%; height: auto; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+.site-header .inner, main, .site-footer .inner {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.site-header .inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  padding-block: 12px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--fg);
+  text-decoration: none;
+  font-weight: 600;
+}
+.brand img { width: 28px; height: 28px; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .92rem; }
+.site-header nav a { color: var(--muted); text-decoration: none; }
+.site-header nav a[aria-current="page"], .site-header nav a:hover { color: var(--fg); }
+
+main { padding-block: 40px 64px; }
+h1 { font-size: 1.9rem; line-height: 1.3; margin: 0 0 8px; text-wrap: balance; }
+h2 { font-size: 1.3rem; line-height: 1.4; margin: 48px 0 8px; padding-top: 8px; border-top: 1px solid var(--line); text-wrap: balance; }
+h3 { font-size: 1.05rem; margin: 28px 0 4px; }
+p, ul, ol, dl, table { margin: 8px 0 12px; }
+ul, ol { padding-left: 1.4em; }
+li + li { margin-top: 4px; }
+.lead { font-size: 1.08rem; color: var(--muted); }
+.date { color: var(--muted); font-size: .88rem; }
+kbd {
+  font-family: var(--mono);
+  font-size: .85em;
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0 5px;
+}
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 28px;
+  margin-bottom: 28px;
+}
+.hero img { width: 112px; height: 112px; flex: none; }
+.hero > div { flex: 1 1 18rem; min-width: 0; }
+
+figure { margin: 24px 0; }
+figure .shot { overflow-x: auto; }
+figcaption { color: var(--muted); font-size: .88rem; margin-top: 6px; }
+
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 16px; margin: 16px 0; }
+.features > div { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; min-width: 0; }
+.features h3 { margin-top: 0; }
+.features p { margin: 0; color: var(--muted); font-size: .94rem; }
+
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+th, td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+th { font-weight: 600; white-space: nowrap; }
+
+.note { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 18px; }
+.lang-switch { display: flex; gap: 8px; margin: 12px 0 24px; }
+.lang-switch a { text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 2px 14px; font-size: .88rem; }
+
+.site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+.site-footer .inner { padding-block: 20px 32px; display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.site-footer a { color: var(--muted); }
+
+a.store {
+  display: inline-block;
+  padding: 10px 22px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+  text-decoration: none;
+}
+a.store:hover { filter: brightness(1.08); }
