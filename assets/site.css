@@ -128,3 +128,7 @@ a.store {
   text-decoration: none;
 }
 a.store:hover { filter: brightness(1.08); }
+video.trailer { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); background: #000; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 16px; margin: 16px 0; }
+.gallery figure { margin: 0; min-width: 0; }
+.gallery img { display: block; border-radius: 8px; border: 1px solid var(--line); }
